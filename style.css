@@ -1,0 +1,399 @@
+/* --- Variáveis de Design Clean & Premium --- */
+:root {
+    --bg-app: #F4F6F8;          
+    --bg-surface: #FFFFFF;      
+    --bg-surface-light: #F8F9FA;
+    
+    --text-main: #14171A;       
+    --text-muted: #657786;      
+    --text-bot: #2c3035;
+    
+    --accent-orange: #FF5722;   
+    --accent-orange-light: #FFF3E0; 
+    
+    --font-main: 'Plus Jakarta Sans', sans-serif;
+    --shadow-premium: 0 20px 40px -15px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.01);
+    --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Reset Moderno --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    height: 100vh; /* O corpo prende rigidamente na viewport do monitor */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* --- Container Principal (FIXO NA TELA) --- */
+.app-container {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    width: 95vw;
+    max-width: 1140px;
+    height: 85vh; /* Fixa o tamanho máximo para nunca crescer verticalmente */
+    background-color: var(--bg-surface);
+    border-radius: 24px;
+    box-shadow: var(--shadow-premium);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    overflow: hidden; /* Impede vazamento */
+}
+
+/* --- Barra Lateral --- */
+.sidebar {
+    background-color: var(--bg-surface-light);
+    padding: 30px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid rgba(0, 0, 0, 0.04);
+    height: 100%;
+}
+
+.brand-badge {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent-orange);
+    font-weight: 700;
+    background: var(--accent-orange-light);
+    padding: 6px 14px;
+    border-radius: 50px;
+    display: inline-block;
+    align-self: flex-start;
+}
+
+.curator-profile {
+    text-align: center;
+    margin: auto 0;
+}
+
+.avatar-wrapper {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 16px auto;
+    background: radial-gradient(circle, rgba(255,87,34,0.08) 0%, transparent 70%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.main-avatar {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.profile-info h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    margin-bottom: 6px;
+}
+
+.profile-info .subtitle {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.control-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.btn {
+    font-family: var(--font-main);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 11px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn-primary {
+    background-color: var(--accent-orange);
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    background-color: #E64A19;
+}
+
+.btn-secondary {
+    background-color: #E1E8ED;
+    color: #4B5563;
+}
+
+.btn-secondary:hover {
+    background-color: #D1D8DD;
+}
+
+.btn-tertiary {
+    background-color: transparent;
+    color: var(--text-muted);
+}
+
+.btn-tertiary:hover {
+    color: #E53E3E;
+    background-color: #FFF5F5;
+}
+
+/* --- Área Principal de Mensagens --- */
+.chat-area {
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Preenche os 85vh do container pai */
+    background-color: var(--bg-surface);
+    overflow: hidden;
+}
+
+/* Topo fixo do chat */
+.chat-header {
+    padding: 18px 40px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+    background-color: var(--bg-surface);
+    flex-shrink: 0;
+}
+
+.session-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #22C55E;
+}
+
+#connection-status {
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-online { color: #22C55E; }
+.status-offline { color: var(--text-muted); }
+
+/* 🔥 O SEGREDO DO SCROLL INVISÍVEL FUNCIONANDO AQUI 🔥 */
+.chat-viewport {
+    flex: 1; /* Ocupa dinamicamente todo o espaço restante */
+    padding: 30px 40px;
+    overflow-y: scroll; /* Permite rolagem contínua */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    
+    /* Esconde a barra visual de rolagem em todos os navegadores modernos */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE e Edge antigo */
+}
+
+/* Esconde a barra visual no Chrome, Safari, Opera e novos Edge */
+.chat-viewport::-webkit-scrollbar {
+    display: none;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent;
+}
+
+/* --- Formatação Fina das Mensagens (Estilo Editorial Clean) --- */
+.message {
+    max-width: 75%;
+    line-height: 1.6;
+    font-size: 0.95rem;
+    animation: fadeUp 0.2s ease-out forwards;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.message span p {
+    margin-bottom: 8px;
+}
+.message span p:last-child {
+    margin-bottom: 0;
+}
+.message span ul, .message span ol {
+    padding-left: 20px;
+    margin: 8px 0;
+}
+
+/* Balões do Bot (Curador) */
+.bot-message {
+    align-self: flex-start;
+    background-color: var(--bg-surface-light);
+    border: 1px solid #E1E8ED;
+    padding: 16px 20px;
+    border-radius: 4px 16px 16px 16px;
+    color: var(--text-bot);
+}
+
+/* Títulos/Destaques em negrito ficam na cor do cachecol do robô */
+.bot-message strong {
+    color: var(--accent-orange);
+    font-weight: 600;
+}
+
+/* Balões do Usuário */
+.user-message {
+    align-self: flex-end;
+    background-color: var(--accent-orange);
+    color: #FFFFFF;
+    padding: 14px 20px;
+    border-radius: 16px 16px 4px 16px;
+    box-shadow: 0 4px 12px rgba(255, 87, 34, 0.1);
+}
+
+/* Esconde a string "Você: " para deixar o visual mais direto e clean */
+.user-message strong {
+    display: none; 
+}
+
+/* Balões de Notificação do Sistema */
+.status-message {
+    align-self: center;
+    background: #EDF2F7;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid #E2E8F0;
+}
+
+.status-text {
+    background-color: #EDF2F7;
+}
+
+.error-text {
+    background-color: #FFF5F5;
+    border-color: #FED7D7;
+    color: #E53E3E;
+}
+
+/* --- Caixa de Entrada Inferior Fixa --- */
+.input-container {
+    padding: 20px 40px 25px 40px;
+    background-color: var(--bg-surface);
+    flex-shrink: 0; /* Impede a área de digitação de ser esmagada */
+}
+
+.input-wrapper {
+    background-color: var(--bg-surface-light);
+    border: 1px solid #E1E8ED;
+    border-radius: 14px;
+    padding: 6px 6px 6px 16px;
+    display: flex;
+    align-items: center;
+    transition: var(--transition-smooth);
+}
+
+.input-wrapper:focus-within {
+    background-color: var(--bg-surface);
+    border-color: var(--accent-orange);
+    box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.06);
+}
+
+#message-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-main);
+    font-family: var(--font-main);
+    font-size: 0.95rem;
+}
+
+#message-input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.6;
+}
+
+#message-input:disabled {
+    cursor: not-allowed;
+}
+
+.btn-send {
+    background-color: #14171A;
+    color: #FFFFFF;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn-send:hover {
+    background-color: var(--accent-orange);
+    transform: scale(1.02);
+}
+
+.btn-send:disabled {
+    background-color: #E1E8ED;
+    color: #A0AEC0;
+    cursor: not-allowed;
+}
+
+/* --- Card Minimalista de Filme/Livro Sugerido --- */
+.suggested-media-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--bg-surface); /* Branco puro contrastando com o fundo cinza do bot */
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+    padding: 8px;
+    margin-top: 12px;
+    max-width: 280px; /* Deixa ele bem compacto e pequenininho */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    animation: fadeUp 0.3s ease-out forwards;
+}
+
+/* O Cartaz em proporção de cinema, pequeno e elegante */
+.media-poster {
+    width: 50px;
+    height: 72px; /* Proporção clássica de pôster vertical */
+    object-fit: cover;
+    border-radius: 6px;
+    background-color: var(--bg-app);
+}
+
+.media-card-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.media-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--accent-orange);
+    background-color: var(--accent-orange-light);
+    padding: 3px 8px;
+    border-radius: 4px;
+    display: inline-block;
+}
